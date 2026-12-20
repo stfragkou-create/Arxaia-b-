@@ -37,7 +37,7 @@ dialog{background:#12232e;color:white;border:0;padding:0;margin:0;max-width:none
 <div class="viewer-bottom"><button class="viewer-btn" id="prev">← Πίσω</button><span class="count" id="count" aria-live="polite"></span><button class="viewer-btn" id="next">Επόμενη →</button></div>
 </dialog>
 <script>
-const assets='assets/', preview=assets+'previews/', files=assets+'files/';
+const assets='assets/', preview='./', files='./';
 const resources={
  syllabus:{name:'Εξεταστέα ύλη',tag:'syllabus',pages:[1],file:'01-yli.pdf',type:'PDF',desc:'Μία σελίδα με όσα πρέπει να μελετήσεις.'},
  presentation:{name:'Παρουσίαση – Το τέχνασμα του Θεμιστοκλή',tag:'presentation',pages:Array.from({length:13},(_,i)=>i+1),file:'02-themistoklis-parousiasi.pptx',type:'PPTX',desc:'13 διαφάνειες'},
