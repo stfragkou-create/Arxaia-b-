@@ -42,9 +42,9 @@ const resources={
  presentation:{name:'Παρουσίαση – Το τέχνασμα του Θεμιστοκλή',tag:'presentation',pages:Array.from({length:13},(_,i)=>i+1),file:'02-themistoklis-parousiasi.pptx',type:'PPTX',desc:'13 διαφάνειες'},
  worksheet:{name:'Κείμενο, μετάφραση και φύλλο εργασίας',tag:'worksheet',pages:[1,2,3],file:'03-themistoklis-fyllo.pdf',type:'PDF',desc:'3 σελίδες'},
  comic:{name:'Η παγίδα της Σαλαμίνας',tag:'comic',pages:[1,2,3,4,5],file:'04-pagida-salaminas.pdf',type:'PDF',desc:'Εικονογραφημένη ιστορία · 5 σελίδες'},
- active:{name:'Ενεργητική φωνή: λύω',tag:'verbs',pages:[1],file:'05-rimata.pdf',type:'PDF',desc:'Κλίση του ρήματος στους έξι χρόνους'},
- middle:{name:'Μέση φωνή: λύομαι',tag:'verbs',pages:[2],file:'05-rimata.pdf',type:'PDF',desc:'Κλίση του ρήματος στους τέσσερις χρόνους'},
- formation:{name:'Σχηματισμός χρόνων',tag:'verbs',pages:[3],file:'05-rimata.pdf',type:'PDF',desc:'Μέλλοντας και παρακείμενος'},
+ active:{name:'Ενεργητική φωνή: λύω',tag:'verbs',pages:[1],file:'05-rimata.pdf?v=2',type:'PDF',desc:'Κλίση του ρήματος στους έξι χρόνους'},
+ middle:{name:'Μέση φωνή: λύομαι',tag:'verbs',pages:[2],file:'05-rimata.pdf?v=2',type:'PDF',desc:'Κλίση του ρήματος στους τέσσερις χρόνους'},
+ formation:{name:'Σχηματισμός χρόνων',tag:'verbs',pages:[3],file:'05-rimata.pdf?v=2',type:'PDF',desc:'Μέλλοντας και παρακείμενος'},
  infinitive:{name:'Το απαρέμφατο – Σχεδιάγραμμα',tag:'infinitive',pages:[1],file:'06-aparemfato.pdf',type:'PDF',desc:'Σχηματισμός, είδη, συντακτικός ρόλος και υποκείμενο'}
 };
 const sections=[
@@ -55,7 +55,7 @@ const sections=[
  {id:'aparemfato',n:'4',short:'Το απαρέμφατο',title:'Το απαρέμφατο',sub:'Γραμματική και συντακτικό'}];
 const $=id=>document.getElementById(id);
 function resourceCard(id){
- const r=resources[id];return '<article class="resource"><button class="thumb" type="button" data-view="'+id+'" aria-label="Προβολή: '+r.name+'"><img src="'+preview+r.tag+'-'+r.pages[0]+'.webp" alt=""></button><div class="copy"><h3>'+r.name+'</h3><p>'+r.desc+'</p><div class="actions"><button type="button" class="primary" data-view="'+id+'">Προβολή</button><a class="secondary" download href="'+files+r.file+'">Λήψη '+r.type+'</a></div></div></article>'
+ const r=resources[id];return '<article class="resource"><button class="thumb" type="button" data-view="'+id+'" aria-label="Προβολή: '+r.name+'"><img src="'+preview+r.tag+'-'+r.pages[0]+'.webp'+(r.tag==='verbs'?'?v=2':'')+'" alt=""></button><div class="copy"><h3>'+r.name+'</h3><p>'+r.desc+'</p><div class="actions"><button type="button" class="primary" data-view="'+id+'">Προβολή</button><a class="secondary" download href="'+files+r.file+'">Λήψη '+r.type+'</a></div></div></article>'
 }
 const syllabusDetails=['','Κείμενο, κατανόηση','Ενεστώτας, παρατατικός, μέλλοντας, αόριστος, παρακείμενος, υπερσυντέλικος','Ενεστώτας, παρατατικός, μέλλοντας, αόριστος','Σχηματισμός, ειδικό / τελικό, σύνταξη, ταυτοπροσωπία / ετεροπροσωπία'];
 function display(i){
@@ -77,7 +77,7 @@ window.addEventListener('hashchange',route);route();
 let current=null,index=0,zoomed=false,previousFocus=null;
 const dialog=$('viewer');
 function show(id){current=resources[id];if(!current)return;index=0;zoomed=false;previousFocus=document.activeElement;$('original').href=files+current.file;$('viewer-title').textContent=current.name;dialog.showModal();updateViewer();$('close').focus();}
-function updateViewer(){const p=current.pages[index];const image=$('viewer-image');image.src=preview+current.tag+'-'+p+'.webp'+(current.tag==='syllabus'?'?v=4':'');image.alt=current.name+' – '+(current.tag==='presentation'?'διαφάνεια ':'σελίδα ')+p;$('count').textContent=(index+1)+' / '+current.pages.length;$('prev').disabled=index===0;$('next').disabled=index===current.pages.length-1;$('viewer-body').classList.toggle('zoomed',zoomed);$('zoom').textContent=zoomed?'Σμίκρυνση −':'Μεγέθυνση +';$('viewer-body').scrollTop=0;$('viewer-body').scrollLeft=0;}
+function updateViewer(){const p=current.pages[index];const image=$('viewer-image');image.src=preview+current.tag+'-'+p+'.webp'+(current.tag==='syllabus'?'?v=4':current.tag==='verbs'?'?v=2':'');image.alt=current.name+' – '+(current.tag==='presentation'?'διαφάνεια ':'σελίδα ')+p;$('count').textContent=(index+1)+' / '+current.pages.length;$('prev').disabled=index===0;$('next').disabled=index===current.pages.length-1;$('viewer-body').classList.toggle('zoomed',zoomed);$('zoom').textContent=zoomed?'Σμίκρυνση −':'Μεγέθυνση +';$('viewer-body').scrollTop=0;$('viewer-body').scrollLeft=0;}
 function move(d){if(!current)return;const x=index+d;if(x>=0&&x<current.pages.length){index=x;updateViewer()}}
 function toggleZoom(){zoomed=!zoomed;var w=$('viewer-body').clientWidth;$('viewer-body').style.setProperty('--zoom-width',Math.round(Math.max(w*1.65,1200))+'px');updateViewer()}
 async function fullscreen(){try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{alert('Η συσκευή δεν υποστηρίζει πλήρη οθόνη από εδώ. Μπορείς να χρησιμοποιήσεις τη λειτουργία πλήρους οθόνης του προγράμματος περιήγησης.')}}catch(e){alert('Δεν ήταν δυνατή η πλήρης οθόνη. Χρησιμοποίησε τη λειτουργία πλήρους οθόνης του προγράμματος περιήγησης.')}}
